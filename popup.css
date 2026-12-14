@@ -7,7 +7,7 @@
 
 body {
   display: grid;
-  grid-template-columns: minmax(250px, 0.8fr) minmax(0, 1.6fr);
+  grid-template-columns: minmax(190px, 0.4fr) minmax(0, 2fr);
   grid-template-rows: auto auto auto auto minmax(240px, 1fr) auto;
   grid-template-areas:
     "header header"
@@ -42,7 +42,7 @@ header {
 .label { font-size: 13px; letter-spacing: 1px; color: #93a0b1; font-weight: 800; }
 
 .hero { grid-area: hero; }
-.hero h1 { font-size: 22px; margin: 17px 0 5px; }
+.hero h1 { font-size: clamp(22px, 2.5vw, 32px); line-height: 1.2; margin: 17px 0 8px; }
 .hero p, .hint { font-size: 15px; line-height: 1.6; color: #aab4c2; margin: 0 0 12px; }
 
 .tabs {
@@ -67,17 +67,35 @@ header {
 .panel.active { display: block; grid-area: controls; min-width: 0; }
 .label { margin: 9px 0; }
 
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 13px; }
-.chip {
-  background: #202a37;
-  color: #dce5ef;
-  border: 1px solid #3b4858;
-  padding: 7px 9px;
-  border-radius: 20px;
-  font-size: 13px;
+.chips {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 8px 0 18px;
 }
 
-.chip:hover, .chip.selected { background: #d9f7e7; color: #102017; border-color: #d9f7e7; }
+.chip {
+  display: inline-block;
+  padding: 1px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #dce5ef;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.chip:hover, .chip:focus-visible, .chip.selected {
+  background: transparent;
+  color: #77d6a5;
+  text-decoration: underline;
+  outline-offset: 3px;
+}
 
 input, select {
   width: 100%;
@@ -93,10 +111,10 @@ input, select {
 
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(120px, 150px);
-  align-items: center;
-  gap: 8px;
-  margin: 7px 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 2px;
+  margin: 12px 0 8px;
 }
 
 .row label { font-size: 14px; color: #b8c2d0; }
@@ -137,9 +155,9 @@ button { cursor: pointer; }
 
 .video {
   display: grid;
-  grid-template-columns: minmax(112px, 24%) minmax(0, 1fr);
-  gap: 9px;
-  padding: 8px;
+  grid-template-columns: minmax(150px, 24%) minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px;
   background: #1b222d;
   border-radius: 9px;
   text-decoration: none;
@@ -154,8 +172,8 @@ button { cursor: pointer; }
   background: #303846;
 }
 
-.vtitle { font-size: 14px; line-height: 1.4; font-weight: 700; margin-bottom: 5px; }
-.vmeta { font-size: 12px; color: #9daaba; line-height: 1.4; }
+.vtitle { font-size: 15px; line-height: 1.4; font-weight: 700; margin-bottom: 5px; }
+.vmeta { font-size: 13px; color: #9daaba; line-height: 1.4; }
 
 footer {
   grid-area: footer;
@@ -187,7 +205,6 @@ footer {
   }
 
   .sub { max-width: 45%; text-align: right; }
-  .row { grid-template-columns: minmax(0, 1fr) minmax(120px, 42%); }
   #results { max-height: 55vh; }
 }
 
@@ -196,5 +213,4 @@ footer {
   .logo { gap: 7px; font-size: 22px; }
   .brand-mark { width: 30px; height: 30px; }
   .video { grid-template-columns: 96px minmax(0, 1fr); }
-  .row { grid-template-columns: minmax(0, 1fr) minmax(110px, 42%); }
 }

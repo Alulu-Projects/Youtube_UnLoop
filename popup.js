@@ -10,7 +10,9 @@ const CATEGORIES = [
   ["Física","física"],["Cine clásico","cine clásico"],["Geografía","geografía"],
   ["Inventos","inventos e ingeniería"],["Culturas del mundo","culturas del mundo"],
   ["Restauración","restauración de objetos antiguos"],["Electrónica","electrónica DIY"],
-  ["Documentales","documentales independientes"],["Fotografía","fotografía analógica"]
+  ["Documentales","documentales independientes"],["Fotografía","fotografía analógica"],
+  ["Música","música"],["Tutoriales","tutoriales"],["Podcasts","podcasts"],
+  ["Deportes","deportes"],["Motor","motor y automovilismo"]
 ];
 
 const DEFAULTS = {
@@ -90,18 +92,20 @@ document.querySelectorAll(".tab").forEach(b =>
 
 function buildCategories() {
   const box = $("categories");
-  box.innerHTML = "";
+  box.replaceChildren();
   CATEGORIES.forEach(([label, q]) => {
-    const b = document.createElement("button");
-    b.className = "chip";
-    b.textContent = label;
-    b.addEventListener("click", () => {
-      document.querySelectorAll(".chip").forEach(x => x.classList.remove("selected"));
-      b.classList.add("selected");
+    const link = document.createElement("a");
+    link.className = "chip";
+    link.href = "#results";
+    link.textContent = label;
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      box.querySelectorAll(".chip").forEach(x => x.classList.remove("selected"));
+      link.classList.add("selected");
       selectedCategory = q;
       runSearch(q, "Categoría: " + label);
     });
-    box.appendChild(b);
+    box.appendChild(link);
   });
 }
 
