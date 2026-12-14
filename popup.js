@@ -240,7 +240,9 @@ function renderVideos(items, layout = "list") {
   for (const v of items) {
     const a = document.createElement("a");
     a.className = "video";
-    a.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(v.videoId);
+    const instance = (settings.instances?.length ? settings.instances : DEFAULTS.instances)
+      .find(url => /^https:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(url));
+    a.href = `${(instance || DEFAULTS.instances[0]).replace(/\/+$/, "")}/watch?v=${encodeURIComponent(v.videoId)}`;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
 
