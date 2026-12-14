@@ -4,12 +4,11 @@ const $ = id => document.getElementById(id);
 
 const CATEGORIES = [
   ["Astronomía","astronomía"],["Historia","historia"],["Ingeniería","ingeniería"],
-  ["Música experimental","música experimental"],["Biología marina","biología marina"],
   ["Arquitectura","arquitectura"],["Filosofía","filosofía"],["Ciencia","ciencia"],
   ["Arqueología","arqueología"],["Arte","arte contemporáneo"],["Naturaleza","naturaleza salvaje"],
   ["Física","física"],["Cine clásico","cine clásico"],["Geografía","geografía"],
   ["Inventos","inventos e ingeniería"],["Culturas del mundo","culturas del mundo"],
-  ["Restauración","restauración de objetos antiguos"],["Electrónica","electrónica DIY"],
+  ["Electrónica","electrónica DIY"],
   ["Documentales","documentales independientes"],["Fotografía","fotografía analógica"],
   ["Música","música"],["Tutoriales","tutoriales"],["Podcasts","podcasts"],
   ["Deportes","deportes"],["Motor","motor y automovilismo"]
@@ -267,7 +266,7 @@ async function loadInitialRecommendations() {
       return true;
     });
     data = diversifyByChannel(locallyFilter(data), 2);
-    const items = data.slice(0, 36);
+    const items = data.slice(0, 100);
     renderVideos(items);
     setStatus(`${items.length} resultados · ${categories.length} temas aleatorios`);
   } catch (e) {
