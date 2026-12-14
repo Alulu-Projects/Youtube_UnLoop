@@ -1,4 +1,4 @@
-UNLOOP 2.1.2 — Extensión de descubrimiento independiente para Brave / Chromium
+UNLOOP 2.1.4 — Extensión de descubrimiento independiente para Brave / Chromium
 
 INSTALACIÓN
 1. Crea una carpeta llamada "unloop".
@@ -25,4 +25,4 @@ No se usan cookies de Google, historial ni datos de cuenta.
 La clave de API se guarda en el almacenamiento local de la extensión y no se incluye en el repositorio.
 Los IDs de vídeos candidatos se consultan con YouTube Data API v3 para verificar su disponibilidad de inserción.
 La instancia Invidious recibe la consulta y la IP.
-Al abrir un vídeo en youtube.com, Google puede registrar la reproducción.
+Al seleccionar un vídeo, se abre en youtube.com y Google puede registrar la reproducción.

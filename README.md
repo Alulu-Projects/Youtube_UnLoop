@@ -23,3 +23,4 @@ de los vídeos candidatos; Invidious recibe las consultas de búsqueda.
 
 Unloop abre la interfaz en una pestaña completa y carga recomendaciones
 iniciales de diez categorías aleatorias.
+Al seleccionar un vídeo, se abre directamente en YouTube.
