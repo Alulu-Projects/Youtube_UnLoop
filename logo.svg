@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="unloop-mark" x1="7" y1="33" x2="33" y2="7" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#77d6a5"/>
+      <stop offset="1" stop-color="#a3f2cf"/>
+    </linearGradient>
+  </defs>
+  <path d="M29.1 9.3A14 14 0 1 0 33.7 20" stroke="url(#unloop-mark)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M26.5 7.2h7.1v7.1" stroke="url(#unloop-mark)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14.5 16v7a5.5 5.5 0 0 0 11 0v-7" stroke="#f1f3f6" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

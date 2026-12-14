@@ -35,8 +35,9 @@ header {
   min-width: 0;
 }
 
-.logo { font-size: 25px; font-weight: 900; letter-spacing: 1px; }
-.logo span { color: #77d6a5; font-size: 13px; margin-left: 3px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-size: 25px; font-weight: 900; letter-spacing: 0.5px; }
+.brand-mark { display: block; width: 34px; height: 34px; flex: none; }
+.brand-name { color: #f1f3f6; }
 .sub { font-size: 11px; letter-spacing: 1px; color: #93a0b1; font-weight: 800; }
 .label { font-size: 13px; letter-spacing: 1px; color: #93a0b1; font-weight: 800; }
 
@@ -192,6 +193,8 @@ footer {
 
 @media (max-width: 380px) {
   body { padding: 12px; }
+  .logo { gap: 7px; font-size: 22px; }
+  .brand-mark { width: 30px; height: 30px; }
   .video { grid-template-columns: 96px minmax(0, 1fr); }
   .row { grid-template-columns: minmax(0, 1fr) minmax(110px, 42%); }
 }

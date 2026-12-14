@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Alulu — Descubrimiento independiente para YouTube",
-  "short_name": "Alulu",
+  "name": "Unloop — Descubrimiento independiente para YouTube",
+  "short_name": "Unloop",
   "version": "2.1.1",
   "description": "Explora YouTube sin recomendaciones basadas en tu perfil: categorías, descubrimiento de canales, diversidad y filtros neutrales.",
   "permissions": ["storage"],
@@ -13,7 +13,7 @@
   ],
   "optional_host_permissions": ["https://*/*"],
   "action": {
-    "default_title": "Alulu"
+    "default_title": "Unloop"
   },
   "options_page": "options.html",
   "background": {

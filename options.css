@@ -20,11 +20,16 @@ body {
 main { max-width: 560px; margin: 0 auto; }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-size: 24px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
   margin-bottom: 6px;
 }
+.brand-mark { display: block; width: 32px; height: 32px; flex: none; }
+.brand-name { color: var(--text); }
 .logo span { color: var(--accent); }
 
 h1 { font-size: 22px; margin-bottom: 6px; }

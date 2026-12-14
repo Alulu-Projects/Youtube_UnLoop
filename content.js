@@ -92,9 +92,9 @@
     const n = document.createElement("section");
     n.id = NOTICE_ID;
     n.innerHTML = `
-      <h2>Alulu está activo</h2>
+      <h2>Unloop está activo</h2>
       <p>Las recomendaciones personalizadas y las suscripciones están ocultas aquí.</p>
-      <p>Abre Alulu desde la barra para explorar por categorías, descubrir canales y buscar sin usar tu perfil de Google.</p>
+      <p>Abre Unloop desde la barra para explorar por categorías, descubrir canales y buscar sin usar tu perfil de Google.</p>
     `;
     host.prepend(n);
   }
