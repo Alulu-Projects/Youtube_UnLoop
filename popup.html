@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Alulu</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="logo">Alulu<span>●</span></div>
+    <div class="sub">DESCUBRIMIENTO SIN PERFIL</div>
+  </header>
+
+  <section class="hero">
+    <h1>Elige qué descubrir.</h1>
+    <p>Alulu no consulta tu historial, suscripciones ni tiempo de reproducción. Tú eliges la temática.</p>
+  </section>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="discover">Explorar</button>
+    <button class="tab" data-tab="channels">Canales</button>
+    <button class="tab" data-tab="search">Buscar</button>
+  </div>
+
+  <section id="discover" class="panel active">
+    <div class="label">CATEGORÍAS</div>
+    <div id="categories" class="chips"></div>
+    <div class="row">
+      <label for="freshness">Antigüedad máxima</label>
+      <select id="freshness">
+        <option value="any">Cualquier fecha</option>
+        <option value="7">Últimos 7 días</option>
+        <option value="30">Últimos 30 días</option>
+        <option value="365">Último año</option>
+      </select>
+    </div>
+    <button id="surprise" class="secondary full">Sorpréndeme</button>
+  </section>
+
+  <section id="channels" class="panel">
+    <div class="label">DESCUBRIR CANALES</div>
+    <p class="hint">Busca creadores por tema. Alulu no necesita conocer tus suscripciones.</p>
+    <input id="channelQuery" placeholder="Ej. restauración de instrumentos antiguos">
+    <button id="findChannels" class="primary full">Encontrar canales</button>
+  </section>
+
+  <section id="search" class="panel">
+    <div class="label">BÚSQUEDA DIRECTA</div>
+    <input id="query" placeholder="Escribe cualquier tema…">
+    <button id="searchBtn" class="primary full">Buscar vídeos</button>
+  </section>
+
+  <div class="resultsbar">
+    <strong id="resultTitle">Descubrimiento</strong>
+    <span id="status">Preparando descubrimiento</span>
+  </div>
+
+  <div id="results">
+    <div class="empty">Cargando vídeos de distintas categorías…</div>
+  </div>
+
+  <footer>
+    <b>Privacidad por diseño.</b> No se envían cookies ni credenciales de Google.
+    <button id="settings" class="textbtn">Ajustes</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
