@@ -205,6 +205,9 @@ dialog#player::backdrop { background: rgb(0 0 0 / 78%); }
 .player-header strong { min-width: 0; overflow-wrap: anywhere; }
 .player-close { flex: none; padding: 8px 12px; border: 1px solid #405065; border-radius: 8px; background: #202733; color: #f1f3f6; }
 #playerFrame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+.player-fallback { margin: 12px 0 0; color: #aab4c2; font-size: 13px; line-height: 1.5; }
+.player-fallback a { color: var(--accent); text-decoration: none; }
+.player-fallback a:hover, .player-fallback a:focus-visible { text-decoration: underline; }
 
 .vtitle { font-size: 17px; line-height: 1.4; font-weight: 700; margin-bottom: 5px; }
 .vmeta { font-size: 13px; color: #9daaba; line-height: 1.4; }

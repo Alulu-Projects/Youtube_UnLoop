@@ -231,7 +231,9 @@ function openVideo(video) {
   const player = $("player");
   $("playerTitle").textContent = video.title;
   const origin = encodeURIComponent(`chrome-extension://${chrome.runtime.id}`);
-  $("playerFrame").src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.videoId)}?autoplay=1&rel=0&origin=${origin}`;
+  const videoId = encodeURIComponent(video.videoId);
+  $("playerFrame").src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&origin=${origin}`;
+  $("openOnYouTube").href = `https://www.youtube.com/watch?v=${videoId}`;
   player.showModal();
 }
 
