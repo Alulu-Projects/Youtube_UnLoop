@@ -23,6 +23,7 @@ const DEFAULTS = {
   ],
   blockedWords: [],
   blockedChannels: [],
+  youtubeApiKey: "",
   hideShorts: true,
   hideHome: true,
   shuffle: true
@@ -146,6 +147,42 @@ async function apiSearchParallel(queries, type = "video", page = 1) {
   return results.filter(r => r.status === "fulfilled").flatMap(r => r.value);
 }
 
+function requireYouTubeApiKey() {
+  const apiKey = settings.youtubeApiKey?.trim();
+  if (!apiKey) {
+    throw new Error("Añade tu clave de YouTube Data API v3 en Ajustes para comprobar qué vídeos permiten inserción.");
+  }
+  return apiKey;
+}
+
+async function filterEmbeddableVideos(videos) {
+  const apiKey = requireYouTubeApiKey();
+  const embeddableIds = new Set();
+  const ids = [...new Set(videos.map(video => video.videoId).filter(Boolean))];
+  for (let i = 0; i < ids.length; i += 50) {
+    const params = new URLSearchParams({
+      part: "status",
+      id: ids.slice(i, i + 50).join(","),
+      key: apiKey
+    });
+    const response = await fetch(`https://www.googleapis.com/youtube/v3/videos?${params}`, {
+      credentials: "omit",
+      cache: "no-store",
+      referrerPolicy: "no-referrer",
+      headers: { Accept: "application/json" }
+    });
+    const result = await response.json();
+    if (!response.ok) {
+      const message = result.error?.message || `HTTP ${response.status}`;
+      throw new Error(`YouTube Data API: ${message}`);
+    }
+    for (const item of result.items || []) {
+      if (item.status?.embeddable === true) embeddableIds.add(item.id);
+    }
+  }
+  return videos.filter(video => embeddableIds.has(video.videoId));
+}
+
 function agePass(v, days) {
   if (days === "any" || !v.publishedText) return true;
   const m = String(v.publishedText).match(/(\d+)\s+(second|minute|hour|day|week|month|year)/i);
@@ -253,10 +290,11 @@ async function runSearch(query, title) {
   if (!query.trim()) return;
   $("results").classList.remove("home-grid");
   $("resultTitle").textContent = title;
-  setStatus("Buscando en paralelo…");
+  setStatus("Buscando vídeos…");
   $("results").innerHTML = `<div class="empty">Consultando fuentes independientes…</div>`;
 
   try {
+    requireYouTubeApiKey();
     let data = await apiSearchParallel(diversifyQuery(query), "video");
     const seen = new Set();
     data = data.filter(v => {
@@ -265,6 +303,8 @@ async function runSearch(query, title) {
       return true;
     });
     data = locallyFilter(data);
+    setStatus("Comprobando vídeos insertables…");
+    data = await filterEmbeddableVideos(data);
     data = diversifyByChannel(data, 2);
     if (settings.shuffle) data = shuffle(data);
     const items = data.slice(0, 36);
@@ -283,20 +323,25 @@ async function loadInitialRecommendations() {
   $("results").innerHTML = `<div class="empty">Cargando vídeos de distintas categorías…</div>`;
 
   try {
+    requireYouTubeApiKey();
     const categories = await chooseFeedCategories();
     let data = [];
-    const allVideos = [];
+    const embeddableVideos = [];
     const seen = new Set();
     for (let page = 1; page <= 3 && data.length < 100; page++) {
       const groups = await Promise.all(
         categories.map(([, query]) => apiSearchParallel([query], "video", page))
       );
+      const pageVideos = [];
       groups.flat().forEach(video => {
         if (!video?.videoId || seen.has(video.videoId)) return;
         seen.add(video.videoId);
-        allVideos.push(video);
+        pageVideos.push(video);
       });
-      data = diversifyByChannel(shuffle(locallyFilter(allVideos)), 10);
+      setStatus("Comprobando vídeos insertables…");
+      const verified = await filterEmbeddableVideos(locallyFilter(pageVideos));
+      embeddableVideos.push(...verified);
+      data = diversifyByChannel(shuffle(locallyFilter(embeddableVideos)), 10);
     }
     const items = data.slice(0, 100);
     renderVideos(items, "grid");

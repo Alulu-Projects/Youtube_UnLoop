@@ -15,6 +15,14 @@
   </header>
 
   <section>
+    <h2>Comprobación de vídeos insertables</h2>
+    <p class="desc">Usa YouTube Data API v3 para mostrar solo vídeos que permiten reproducción incrustada. La clave se guarda en el almacenamiento local de esta extensión.</p>
+    <label for="youtubeApiKey">Clave de API de YouTube Data API v3
+      <input id="youtubeApiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Pega aquí tu clave de API">
+    </label>
+  </section>
+
+  <section>
     <h2>Instancias de búsqueda</h2>
     <p class="desc">Las instancias públicas pueden cambiar de disponibilidad. Prueba otra si una falla.</p>
     <div id="instances"></div>
@@ -39,7 +47,8 @@
   <section>
     <h2>Política de selección</h2>
     <ul>
-      <li>No se consultan cookies ni credenciales de Google.</li>
+      <li>No se consultan cookies ni credenciales de tu cuenta de Google.</li>
+      <li>La clave de API se guarda localmente y se usa para comprobar si YouTube permite insertar cada vídeo.</li>
       <li>No se solicitan permisos de historial ni actividad.</li>
       <li>No se utilizan duración, vistas, likes ni tiempo visto para ordenar resultados.</li>
       <li>Los filtros de palabras y canales se aplican localmente.</li>

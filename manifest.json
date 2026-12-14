@@ -2,14 +2,15 @@
   "manifest_version": 3,
   "name": "Unloop — Descubrimiento independiente para YouTube",
   "short_name": "Unloop",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "Explora YouTube sin recomendaciones basadas en tu perfil: categorías, descubrimiento de canales, diversidad y filtros neutrales.",
   "permissions": ["storage"],
   "host_permissions": [
     "https://inv.nadeko.net/*",
     "https://invidious.nerdvpn.de/*",
     "https://yt.chocolatemoo53.com/*",
-    "https://invidious.tiekoetter.com/*"
+    "https://invidious.tiekoetter.com/*",
+    "https://www.googleapis.com/*"
   ],
   "optional_host_permissions": ["https://*/*"],
   "action": {

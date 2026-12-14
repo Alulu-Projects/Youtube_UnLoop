@@ -59,6 +59,17 @@ h2 { font-size: 15px; margin-bottom: 8px; }
   border-radius: 8px;
   font-size: 13px;
 }
+
+#youtubeApiKey {
+  width: 100%;
+  margin-top: 6px;
+  background: #111;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+}
 .instance button {
   background: #2a2a2a;
   border: 1px solid var(--border);

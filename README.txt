@@ -1,4 +1,4 @@
-UNLOOP 2.1.1 — Extensión de descubrimiento independiente para Brave / Chromium
+UNLOOP 2.1.2 — Extensión de descubrimiento independiente para Brave / Chromium
 
 INSTALACIÓN
 1. Crea una carpeta llamada "unloop".
@@ -15,10 +15,14 @@ FUNCIONES
 - Descubrimiento de canales mejorado.
 - Filtros locales: palabras, canales, antigüedad, Shorts.
 - Búsquedas paralelas y diversificadas.
-- Recomendaciones iniciales de cuatro categorías aleatorias.
+- Recomendaciones iniciales de diez categorías aleatorias.
+- Solo muestra vídeos que YouTube Data API v3 marca como insertables.
+- Requiere configurar una clave de YouTube Data API v3 en Ajustes.
 - Soporte para añadir instancias externas (pide permisos automáticamente).
 
 PRIVACIDAD
 No se usan cookies de Google, historial ni datos de cuenta.
+La clave de API se guarda en el almacenamiento local de la extensión y no se incluye en el repositorio.
+Los IDs de vídeos candidatos se consultan con YouTube Data API v3 para verificar su disponibilidad de inserción.
 La instancia Invidious recibe la consulta y la IP.
 Al abrir un vídeo en youtube.com, Google puede registrar la reproducción.
