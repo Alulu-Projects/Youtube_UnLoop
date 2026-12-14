@@ -76,7 +76,7 @@
     let css = BASE_CSS + NOTICE_CSS;
     if (settings.hideHome) css += HOME_CSS;
     if (settings.hideShorts) css += SHORTS_CSS;
-    style.textContent = css;
+    if (style.textContent !== css) style.textContent = css;
   }
 
   function notice() {

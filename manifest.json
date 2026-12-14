@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Unloop — Descubrimiento independiente para YouTube",
   "short_name": "Unloop",
-  "version": "2.1.2",
+  "version": "2.1.3",
   "description": "Explora YouTube sin recomendaciones basadas en tu perfil: categorías, descubrimiento de canales, diversidad y filtros neutrales.",
   "permissions": ["storage"],
   "host_permissions": [
