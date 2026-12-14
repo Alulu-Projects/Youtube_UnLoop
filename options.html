@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ajustes de Alulu</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo">Alulu<span>●</span></div>
+    <h1>Ajustes y privacidad</h1>
+    <p>Configura la fuente de descubrimiento y los filtros que Alulu aplica localmente.</p>
+  </header>
+
+  <section>
+    <h2>Instancias de búsqueda</h2>
+    <p class="desc">Las instancias públicas pueden cambiar de disponibilidad. Prueba otra si una falla.</p>
+    <div id="instances"></div>
+    <button id="add" class="secondary">Añadir instancia</button>
+  </section>
+
+  <section>
+    <h2>Filtros neutrales</h2>
+    <label>Palabras que quieres excluir (separadas por comas)
+      <textarea id="blockedWords" placeholder="ej. apuestas, spoilers"></textarea>
+    </label>
+    <label>Canales excluidos (IDs separados por comas)
+      <textarea id="blockedChannels" placeholder="UC..."></textarea>
+    </label>
+    <label class="check"><input type="checkbox" id="hideShorts" checked> Ocultar Shorts en YouTube</label>
+    <label class="check"><input type="checkbox" id="hideHome" checked> Ocultar inicio personalizado</label>
+    <label class="check"><input type="checkbox" id="shuffle" checked> Mezclar resultados aleatoriamente</label>
+    <button id="save" class="primary">Guardar ajustes</button>
+    <span id="status"></span>
+  </section>
+
+  <section>
+    <h2>Política de selección</h2>
+    <ul>
+      <li>No se consultan cookies ni credenciales de Google.</li>
+      <li>No se solicitan permisos de historial ni actividad.</li>
+      <li>No se utilizan duración, vistas, likes ni tiempo visto para ordenar resultados.</li>
+      <li>Los filtros de palabras y canales se aplican localmente.</li>
+    </ul>
+  </section>
+</main>
+<script src="options.js"></script>
+</body>
+</html>
