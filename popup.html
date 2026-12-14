@@ -8,13 +8,13 @@
 </head>
 <body>
   <header>
-    <div class="logo"><img class="brand-mark" src="logo.svg" alt=""><span class="brand-name">Unloop</span></div>
+    <a class="logo" id="homeLink" href="#home" aria-label="Unloop, volver al inicio"><img class="brand-mark" src="logo.svg" alt=""><span class="brand-name">Unloop</span></a>
     <div class="sub">DESCUBRIMIENTO SIN PERFIL</div>
   </header>
 
   <section class="hero">
     <h1>Sal del loop repetitivo en el que te tiene atrapado Youtube.</h1>
-    <p>Unloop no consulta tu historial, suscripciones ni tiempo de reproducción. Tú eliges la temática.</p>
+    <p>Unloop no consulta tu historial, suscripciones ni tiempo de reproducción. Aquí tú eliges lo que quieres ver, no un algoritmo.</p>
   </section>
 
   <div class="tabs">
@@ -58,6 +58,16 @@
   <div id="results">
     <div class="empty">Cargando vídeos de distintas categorías…</div>
   </div>
+
+  <dialog id="player" aria-label="Reproductor de vídeo">
+    <div class="player-header">
+      <strong id="playerTitle"></strong>
+      <button id="closePlayer" class="player-close" type="button" aria-label="Cerrar reproductor">Cerrar</button>
+    </div>
+    <iframe id="playerFrame" title="Reproductor de YouTube"
+      allow="autoplay; encrypted-media; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </dialog>
 
   <footer>
     <b>Privacidad por diseño.</b> No se envían cookies ni credenciales de Google.

@@ -37,7 +37,7 @@ header {
   min-width: 0;
 }
 
-.logo { display: inline-flex; align-items: center; gap: 10px; font-size: 25px; font-weight: 900; letter-spacing: 0.5px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; color: inherit; font-size: 25px; font-weight: 900; letter-spacing: 0.5px; text-decoration: none; }
 .brand-mark { display: block; width: 34px; height: 34px; flex: none; }
 .brand-name { color: #f1f3f6; font-size: clamp(22px, 2.5vw, 32px); }
 .sub { font-size: 11px; letter-spacing: 1px; color: #93a0b1; font-weight: 800; }
@@ -151,6 +151,8 @@ button { cursor: pointer; }
   max-height: calc(100vh - 300px);
   overflow: auto;
   margin-top: 9px;
+  padding-right: 6px;
+  scrollbar-gutter: stable;
 }
 
 #results.home-grid {
@@ -175,7 +177,10 @@ button { cursor: pointer; }
   border-radius: 9px;
   text-decoration: none;
   color: inherit;
+  min-width: 0;
 }
+
+#results.home-grid .video { min-width: 0; }
 
 .video img {
   width: 100%;
@@ -184,6 +189,22 @@ button { cursor: pointer; }
   border-radius: 6px;
   background: #303846;
 }
+
+dialog#player {
+  width: min(1000px, calc(100vw - 32px));
+  max-width: none;
+  padding: 16px;
+  border: 1px solid #36404d;
+  border-radius: 14px;
+  background: #101319;
+  color: #f1f3f6;
+}
+
+dialog#player::backdrop { background: rgb(0 0 0 / 78%); }
+.player-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.player-header strong { min-width: 0; overflow-wrap: anywhere; }
+.player-close { flex: none; padding: 8px 12px; border: 1px solid #405065; border-radius: 8px; background: #202733; color: #f1f3f6; }
+#playerFrame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
 
 .vtitle { font-size: 17px; line-height: 1.4; font-weight: 700; margin-bottom: 5px; }
 .vmeta { font-size: 13px; color: #9daaba; line-height: 1.4; }
@@ -228,4 +249,5 @@ footer {
   .brand-mark { width: 30px; height: 30px; }
   .video { grid-template-columns: 96px minmax(0, 1fr); }
   #results.home-grid { grid-template-columns: minmax(0, 1fr); }
+  dialog#player { padding: 10px; }
 }

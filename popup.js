@@ -203,9 +203,11 @@ function renderVideos(items, layout = "list") {
   for (const v of items) {
     const a = document.createElement("a");
     a.className = "video";
-    a.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(v.videoId);
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
+    a.href = "#player";
+    a.addEventListener("click", event => {
+      event.preventDefault();
+      openVideo(v);
+    });
 
     const img = document.createElement("img");
     img.loading = "lazy";
@@ -225,8 +227,29 @@ function renderVideos(items, layout = "list") {
   }
 }
 
+function openVideo(video) {
+  const player = $("player");
+  $("playerTitle").textContent = video.title;
+  const origin = encodeURIComponent(`chrome-extension://${chrome.runtime.id}`);
+  $("playerFrame").src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.videoId)}?autoplay=1&rel=0&origin=${origin}`;
+  player.showModal();
+}
+
+function closeVideo() {
+  $("player").close();
+}
+
+$("closePlayer").addEventListener("click", closeVideo);
+$("player").addEventListener("click", event => {
+  if (event.target === $("player")) closeVideo();
+});
+$("player").addEventListener("close", () => {
+  $("playerFrame").src = "about:blank";
+});
+
 async function runSearch(query, title) {
   if (!query.trim()) return;
+  $("results").classList.remove("home-grid");
   $("resultTitle").textContent = title;
   setStatus("Buscando en paralelo…");
   $("results").innerHTML = `<div class="empty">Consultando fuentes independientes…</div>`;
@@ -252,6 +275,7 @@ async function runSearch(query, title) {
 }
 
 async function loadInitialRecommendations() {
+  $("results").classList.add("home-grid");
   $("resultTitle").textContent = "Descubrimiento";
   setStatus("Buscando en varias categorías…");
   $("results").innerHTML = `<div class="empty">Cargando vídeos de distintas categorías…</div>`;
@@ -274,7 +298,7 @@ async function loadInitialRecommendations() {
     }
     const items = data.slice(0, 100);
     renderVideos(items, "grid");
-    setStatus(`${items.length} resultados · ${categories.length} temas aleatorios`);
+    setStatus("");
   } catch (e) {
     $("results").innerHTML = `<div class="empty error">Error: ${esc(e.message)}</div>`;
     setStatus("Error al cargar");
@@ -347,6 +371,14 @@ $("surprise").addEventListener("click", () => {
   runSearch(c[1], "Sorpresa: " + c[0]);
 });
 $("settings").addEventListener("click", () => chrome.runtime.openOptionsPage());
+$("homeLink").addEventListener("click", event => {
+  event.preventDefault();
+  selectedCategory = "";
+  document.querySelectorAll(".chip.selected").forEach(link => link.classList.remove("selected"));
+  showPanel("discover");
+  loadInitialRecommendations();
+  window.scrollTo({top: 0, behavior: "smooth"});
+});
 $("freshness").addEventListener("change", () => {
   if (selectedCategory) runSearch(selectedCategory, "Categoría seleccionada");
 });

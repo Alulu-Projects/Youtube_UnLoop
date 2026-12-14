@@ -15,6 +15,9 @@
   "action": {
     "default_title": "Unloop"
   },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com;"
+  },
   "options_page": "options.html",
   "background": {
     "service_worker": "background.js"
