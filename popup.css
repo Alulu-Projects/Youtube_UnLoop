@@ -1,6 +1,8 @@
 :root {
   color-scheme: dark;
   font-family: Inter, Arial, sans-serif;
+  --accent: #38bdf8;
+  --accent-soft: #bae6fd;
 }
 
 * { box-sizing: border-box; }
@@ -62,7 +64,7 @@ header {
   font-weight: 700;
 }
 
-.tab.active { background: #d9f7e7; color: #102017; border-color: #d9f7e7; }
+.tab.active { background: var(--accent-soft); color: #082f49; border-color: var(--accent-soft); }
 .panel { display: none; }
 .panel.active { display: block; grid-area: controls; min-width: 0; }
 .label { margin: 9px 0; }
@@ -92,8 +94,8 @@ header {
 
 .chip:hover, .chip:focus-visible, .chip.selected {
   background: transparent;
-  color: #77d6a5;
-  text-decoration: underline;
+  color: var(--accent);
+  text-decoration: none;
   outline-offset: 3px;
 }
 
@@ -120,7 +122,7 @@ input, select {
 .row label { font-size: 14px; color: #b8c2d0; }
 button { cursor: pointer; }
 .primary, .secondary { padding: 10px 13px; border: 0; border-radius: 8px; font-weight: 800; }
-.primary { background: #77d6a5; color: #102017; }
+.primary { background: var(--accent); color: #082f49; }
 .secondary { background: #273443; color: #e3edf8; border: 1px solid #405065; }
 .full { width: 100%; margin: 5px 0; }
 .tiny { font-size: 9px; }
@@ -149,6 +151,17 @@ button { cursor: pointer; }
   max-height: calc(100vh - 300px);
   overflow: auto;
   margin-top: 9px;
+}
+
+#results.home-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+}
+
+#results.home-grid .video {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
 }
 
 .empty { border: 1px dashed #3b4655; padding: 17px; border-radius: 9px; color: #aab4c2; font-size: 14px; line-height: 1.5; }
@@ -185,7 +198,7 @@ footer {
   color: #8995a5;
 }
 
-.textbtn { border: 0; background: transparent; color: #77d6a5; padding: 0 3px; font-size: 12px; }
+.textbtn { border: 0; background: transparent; color: var(--accent); padding: 0 3px; font-size: 12px; }
 .error { color: #ffb1a8; }
 
 @media (max-width: 720px) {
@@ -206,6 +219,7 @@ footer {
 
   .sub { max-width: 45%; text-align: right; }
   #results { max-height: 55vh; }
+  #results.home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 380px) {
@@ -213,4 +227,5 @@ footer {
   .logo { gap: 7px; font-size: 22px; }
   .brand-mark { width: 30px; height: 30px; }
   .video { grid-template-columns: 96px minmax(0, 1fr); }
+  #results.home-grid { grid-template-columns: minmax(0, 1fr); }
 }

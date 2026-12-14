@@ -58,7 +58,7 @@ async function chooseFeedCategories() {
   });
   let candidates = CATEGORIES.filter(([, query]) => !previous.includes(query));
   if (candidates.length < 4) candidates = CATEGORIES;
-  const selected = shuffle(candidates).slice(0, 4);
+  const selected = shuffle(candidates).slice(0, 10);
   await new Promise(resolve => {
     chrome.storage.local.set({aluluLastFeedCategories: selected.map(([, query]) => query)}, resolve);
   });
@@ -113,8 +113,8 @@ function diversifyQuery(query) {
   return [base, base + " documental", base + " explicación", "mejor " + base];
 }
 
-async function fetchFromInstance(base, query, type = "video") {
-  const url = `${base.replace(/\/+$/, "")}/api/v1/search?q=${encodeURIComponent(query)}&type=${type}&page=1`;
+async function fetchFromInstance(base, query, type = "video", page = 1) {
+  const url = `${base.replace(/\/+$/, "")}/api/v1/search?q=${encodeURIComponent(query)}&type=${type}&page=${page}`;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8500);
   try {
@@ -135,12 +135,12 @@ async function fetchFromInstance(base, query, type = "video") {
   }
 }
 
-async function apiSearchParallel(queries, type = "video") {
+async function apiSearchParallel(queries, type = "video", page = 1) {
   const instances = (settings.instances?.length ? settings.instances : DEFAULTS.instances).slice(0, 4);
   const qs = queries.slice(0, 3);
   const tasks = [];
   for (const inst of instances) {
-    for (const q of qs) tasks.push(fetchFromInstance(inst, q, type));
+    for (const q of qs) tasks.push(fetchFromInstance(inst, q, type, page));
   }
   const results = await Promise.allSettled(tasks);
   return results.filter(r => r.status === "fulfilled").flatMap(r => r.value);
@@ -192,8 +192,9 @@ function diversifyByChannel(items, max = 2) {
   return out;
 }
 
-function renderVideos(items) {
+function renderVideos(items, layout = "list") {
   const box = $("results");
+  box.classList.toggle("home-grid", layout === "grid");
   box.replaceChildren();
   if (!items.length) {
     box.innerHTML = `<div class="empty">No hay resultados con estos filtros.</div>`;
@@ -257,17 +258,22 @@ async function loadInitialRecommendations() {
 
   try {
     const categories = await chooseFeedCategories();
-    const groups = await Promise.all(categories.map(([, query]) => apiSearchParallel([query], "video")));
-    let data = shuffle(groups.flat());
+    let data = [];
+    const allVideos = [];
     const seen = new Set();
-    data = data.filter(v => {
-      if (!v?.videoId || seen.has(v.videoId)) return false;
-      seen.add(v.videoId);
-      return true;
-    });
-    data = diversifyByChannel(locallyFilter(data), 2);
+    for (let page = 1; page <= 3 && data.length < 100; page++) {
+      const groups = await Promise.all(
+        categories.map(([, query]) => apiSearchParallel([query], "video", page))
+      );
+      groups.flat().forEach(video => {
+        if (!video?.videoId || seen.has(video.videoId)) return;
+        seen.add(video.videoId);
+        allVideos.push(video);
+      });
+      data = diversifyByChannel(shuffle(locallyFilter(allVideos)), 10);
+    }
     const items = data.slice(0, 100);
-    renderVideos(items);
+    renderVideos(items, "grid");
     setStatus(`${items.length} resultados · ${categories.length} temas aleatorios`);
   } catch (e) {
     $("results").innerHTML = `<div class="empty error">Error: ${esc(e.message)}</div>`;
@@ -296,6 +302,7 @@ async function discoverChannels(q) {
     channels = channels.slice(0, 28);
 
     const box = $("results");
+    box.classList.remove("home-grid");
     box.replaceChildren();
     if (!channels.length) {
       box.innerHTML = `<div class="empty">No se encontraron canales.</div>`;
