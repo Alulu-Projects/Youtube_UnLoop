@@ -190,25 +190,6 @@ button { cursor: pointer; }
   background: #303846;
 }
 
-dialog#player {
-  width: min(1000px, calc(100vw - 32px));
-  max-width: none;
-  padding: 16px;
-  border: 1px solid #36404d;
-  border-radius: 14px;
-  background: #101319;
-  color: #f1f3f6;
-}
-
-dialog#player::backdrop { background: rgb(0 0 0 / 78%); }
-.player-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
-.player-header strong { min-width: 0; overflow-wrap: anywhere; }
-.player-close { flex: none; padding: 8px 12px; border: 1px solid #405065; border-radius: 8px; background: #202733; color: #f1f3f6; }
-#playerFrame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
-.player-fallback { margin: 12px 0 0; color: #aab4c2; font-size: 13px; line-height: 1.5; }
-.player-fallback a { color: var(--accent); text-decoration: none; }
-.player-fallback a:hover, .player-fallback a:focus-visible { text-decoration: underline; }
-
 .vtitle { font-size: 17px; line-height: 1.4; font-weight: 700; margin-bottom: 5px; }
 .vmeta { font-size: 13px; color: #9daaba; line-height: 1.4; }
 
@@ -252,5 +233,4 @@ footer {
   .brand-mark { width: 30px; height: 30px; }
   .video { grid-template-columns: 96px minmax(0, 1fr); }
   #results.home-grid { grid-template-columns: minmax(0, 1fr); }
-  dialog#player { padding: 10px; }
 }

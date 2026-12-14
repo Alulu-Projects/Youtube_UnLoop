@@ -240,11 +240,9 @@ function renderVideos(items, layout = "list") {
   for (const v of items) {
     const a = document.createElement("a");
     a.className = "video";
-    a.href = "#player";
-    a.addEventListener("click", event => {
-      event.preventDefault();
-      openVideo(v);
-    });
+    a.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(v.videoId);
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
 
     const img = document.createElement("img");
     img.loading = "lazy";
@@ -263,28 +261,6 @@ function renderVideos(items, layout = "list") {
     box.append(a);
   }
 }
-
-function openVideo(video) {
-  const player = $("player");
-  $("playerTitle").textContent = video.title;
-  const origin = encodeURIComponent(`chrome-extension://${chrome.runtime.id}`);
-  const videoId = encodeURIComponent(video.videoId);
-  $("playerFrame").src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&origin=${origin}`;
-  $("openOnYouTube").href = `https://www.youtube.com/watch?v=${videoId}`;
-  player.showModal();
-}
-
-function closeVideo() {
-  $("player").close();
-}
-
-$("closePlayer").addEventListener("click", closeVideo);
-$("player").addEventListener("click", event => {
-  if (event.target === $("player")) closeVideo();
-});
-$("player").addEventListener("close", () => {
-  $("playerFrame").src = "about:blank";
-});
 
 async function runSearch(query, title) {
   if (!query.trim()) return;
