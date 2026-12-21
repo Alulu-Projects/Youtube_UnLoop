@@ -1,4 +1,4 @@
-# 🇺🇸 Unloop
+# 🇬🇧 Unloop
 An extension to break out of the loop that YouTube keeps you trapped in.
 Unloop does not access your history, subscriptions, or watch time. Here, you choose what you want to watch—not an algorithm.
 
